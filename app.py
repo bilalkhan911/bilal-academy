@@ -450,6 +450,8 @@ def admin():
 @admin_required
 def delete(i):
  c=db();c.execute("DELETE FROM messages WHERE id=?",(i,));c.commit();c.close();return redirect(url_for("admin"))
+import os
 
-if __name__=="__main__":
- init();app.run(host="127.0.0.1",port=5000)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
+
