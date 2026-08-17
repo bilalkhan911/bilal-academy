@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="section"><h1>👋 Hi, {{session.username}}</h1><p>Continue learning from any course.</p><div class="grid">{% for id,c in courses.items() %}<a class="card" href="/course/{{id}}"><b class="emoji">{{c[0]}}</b><h3>{{c[1]}}</h3><p>Beginner · Intermediate · Advanced</p></a>{% endfor %}</div></section>{% endblock %}
